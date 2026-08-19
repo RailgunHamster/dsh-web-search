@@ -1,0 +1,10 @@
+- id: web-search-deepseek
+  disabled: true
+
+- id: web
+  config:
+    searchProvider: dsh-web-search-selected
+
+- insert:
+    - id: web-search-luna
+      name: dsh-web-search-luna

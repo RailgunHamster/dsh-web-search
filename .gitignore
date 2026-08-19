@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+*.log
+*.key
+*.pem
+*.pfx
+.npmrc
+settings.yaml
+credentials.yaml
+.dsh/

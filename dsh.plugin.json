@@ -1,0 +1,12 @@
+{
+  "name": "dsh-web-search-luna",
+  "description": "Selectable DeepSeek Harness web-search backend with GPT-5.6 Luna and DeepSeek native search",
+  "version": "0.1.0",
+  "entry": {
+    "name": "dsh-web-search-luna",
+    "inject": ["web"]
+  },
+  "client": {
+    "platform": "web"
+  }
+}
