@@ -10,3 +10,5 @@ client adds a dedicated `Web search` settings section and saves the selection th
 the Host settings scope.
 
 Deployment instructions: [DEPLOY.md](DEPLOY.md).
+
+中文文档：[README.zh-CN.md](README.zh-CN.md).

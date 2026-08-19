@@ -36,6 +36,7 @@
     "cordis.patch.yml",
     "dsh.plugin.json",
     "README.md",
+    "README.zh-CN.md",
     "DEPLOY.md"
   ],
   "peerDependencies": {
