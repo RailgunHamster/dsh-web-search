@@ -6,5 +6,5 @@
     searchProvider: dsh-web-search-selected
 
 - insert:
-    - id: web-search-luna
-      name: dsh-web-search-luna
+    - id: web-search
+      name: dsh-web-search

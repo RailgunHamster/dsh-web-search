@@ -1,8 +1,9 @@
-# Deploying dsh-web-search-luna
+# Deploying dsh-web-search
 
 This repository contains a standalone DeepSeek Harness plugin. It replaces the
-shipped DeepSeek web-search route with a selectable Host provider and adds a Web
-settings page.
+shipped DeepSeek web-search route with a selectable provider router. Luna is one
+backend offered by the router, not the plugin identity, and additional backends can
+be added later.
 
 ## What the plugin provides
 
@@ -33,14 +34,14 @@ API keys, or session storage.
 
 The target DSH installation needs a Web profile. The commands below assume the
 profile is `%USERPROFILE%\\.dsh\\profiles\\web` on Windows and that this repository
-has been published at `https://github.com/OWNER/dsh-web-search-luna.git`.
+has been published at `https://github.com/RailgunHamster/dsh-web-search.git`.
 
 1. Add the plugin as a profile dependency:
 
    ```json
    {
      "dependencies": {
-       "dsh-web-search-luna": "git+https://github.com/OWNER/dsh-web-search-luna.git"
+       "dsh-web-search": "git+https://github.com/RailgunHamster/dsh-web-search.git"
      }
    }
    ```
@@ -54,7 +55,7 @@ has been published at `https://github.com/OWNER/dsh-web-search-luna.git`.
          "bundles": [
            "@deepseek-ai/dsh-base",
            "@deepseek-ai/dsh-web-app",
-           "dsh-web-search-luna"
+           "dsh-web-search"
          ]
        }
      }
@@ -98,7 +99,7 @@ The active Web profile is normally:
 %USERPROFILE%\.dsh\profiles\web
 ```
 
-Its `package.json` must contain `dsh-web-search-luna` in both `dependencies` and
+Its `package.json` must contain `dsh-web-search` in both `dependencies` and
 `dsh.profile.bundles`. Run `pnpm install` in that profile after changing the
 package source. A full DSH Web restart is required after Host-side changes; then
 refresh the browser page.
@@ -108,7 +109,7 @@ refresh the browser page.
 Run this from the DSH installation's profile or working directory:
 
 ```powershell
-dsh --profile web --dump-config | Select-String -Pattern 'searchProvider|web-search-deepseek|web-search-luna'
+dsh --profile web --dump-config | Select-String -Pattern 'searchProvider|web-search-deepseek|web-search'
 ```
 
 The output should show:
@@ -116,7 +117,7 @@ The output should show:
 ```text
 searchProvider: dsh-web-search-selected
 web-search-deepseek: disabled: true
-web-search-luna: dsh-web-search-luna
+web-search: dsh-web-search
 ```
 
 Then run a normal `web_search` request. With the default selection, the request
@@ -130,8 +131,8 @@ tools: [{ "type": "web_search" }]
 
 The provider returns the model's text and `url_citation` annotations as Harness
 `content` and `sources`. Selecting DeepSeek in the settings page persists the
-choice under the `web-search-deepseek` settings namespace and changes the next
-search operation without a process restart.
+choice under the `web-search` settings namespace and changes the next search
+operation without a process restart.
 
 ## Updating the plugin
 
