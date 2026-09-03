@@ -1,7 +1,7 @@
 {
   "name": "dsh-web-search",
-  "description": "Selectable DeepSeek Harness web-search provider router with Niumacode GPT-5.6 Luna and DeepSeek native search",
-  "version": "0.1.1",
+  "description": "Selectable DeepSeek Harness web-search provider router with OpenAI Responses and DeepSeek native search",
+  "version": "0.2.0",
   "license": "MIT",
   "type": "module",
   "main": "lib/index.js",
@@ -36,7 +36,6 @@
     "cordis.patch.yml",
     "dsh.plugin.json",
     "README.md",
-    "README.zh-CN.md",
     "DEPLOY.md"
   ],
   "peerDependencies": {
