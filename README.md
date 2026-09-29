@@ -105,7 +105,7 @@ Example entry in the profile's `cordis.patch.yml`:
 
 Switching `provider` in the settings form saves immediately and applies to later `web_search` calls. A DSH restart is not required for that switch. The other fields are ordinary config: change them in `cordis.patch.yml`, and DSH re-applies the plugin.
 
-DSH 0.1.7+ does not import a legacy `settings.yaml` `web-search:` section. Carry an old selection over by setting `provider` on the entry above.
+On its first boot DSH 0.1.7+ imports a legacy `settings.yaml` `web-search:` section into this entry, provided 0.4.0 is already installed then. If that boot ran with 0.3.x, the selection stays in `settings.yaml.imported`; set `provider` on the entry above.
 
 ### Verify
 
@@ -250,7 +250,7 @@ profile `cordis.patch.yml` 条目示例：
 
 在设置表单里切换 `provider` 会立刻保存，并作用于之后的 `web_search`，不必为了切换而重启 DSH。其余字段是普通配置：改 `cordis.patch.yml`，DSH 会重新应用插件。
 
-DSH 0.1.7+ 不会导入旧 `settings.yaml` 的 `web-search:` 段。要沿用旧选择，就在上面的条目里设置 `provider`。
+DSH 0.1.7+ 首次启动时会把旧 `settings.yaml` 的 `web-search:` 段导入这个条目，前提是那时已装好 0.4.0。如果首次启动时装的还是 0.3.x，选择只留在 `settings.yaml.imported` 里，需要在上面的条目里手动设置 `provider`。
 
 ### 验证
 
