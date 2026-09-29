@@ -1,7 +1,7 @@
 {
   "name": "dsh-web-search",
   "description": "Selectable DeepSeek Harness web-search provider router with OpenAI Responses and DeepSeek native search",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "MIT",
   "type": "module",
   "main": "lib/index.js",
@@ -9,24 +9,11 @@
     ".": {
       "default": "./lib/index.js"
     },
-    "./client": {
-      "default": "./lib/client.js"
-    },
     "./package.json": "./package.json"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "immediately": true,
-      "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-client-ui-slots"
-      ]
     }
   },
   "files": [
@@ -36,17 +23,14 @@
     "README.md",
     "DEPLOY.md"
   ],
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.4"
+  },
   "peerDependencies": {
     "@deepseek-ai/cordis": "*",
-    "@deepseek-ai/dsh-api-remotes": "*",
-    "@deepseek-ai/dsh-client-locale": "*",
-    "@deepseek-ai/dsh-client-ui-settings": "*",
-    "@deepseek-ai/dsh-client-ui-slots": "*",
+    "@deepseek-ai/dsh": ">=0.1.7-rc.1",
     "@deepseek-ai/dsh-credentials": "*",
     "@deepseek-ai/dsh-launch-environment": "*",
-    "@deepseek-ai/dsh-settings": "^0.1.5-rc.1",
-    "@deepseek-ai/dsh-web": "*",
-    "@deepseek-ai/schemastery": "*",
-    "react": "^18.2.0"
+    "@deepseek-ai/dsh-web": "*"
   }
 }

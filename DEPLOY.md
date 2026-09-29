@@ -9,17 +9,16 @@ The plugin registers `dsh-web-search-selected` in `ctx.web` and supports two bac
 - `openai-responses`: OpenAI Responses API with the native `web_search` tool.
 - `deepseek-official`: DeepSeek native search protocol as a fallback.
 
-The browser UI is a dedicated `Settings -> Web search` section. It does not add the control to `Settings -> General`.
+The plugin ships no browser code. Its `provider` field is volatile, so DSH 0.1.7+ shows it in the generic plugin settings form for the `web-search` entry.
 
 ## Repository contents
 
-- `lib/index.js`: Host provider, credentials lookup, Responses API request, and settings namespace registration.
-- `lib/client.js`: Web settings section and persisted provider selector.
+- `lib/index.js`: Host provider, credentials lookup, Responses API request, and the Config schema (only `provider` is volatile).
 - `cordis.patch.yml`: disables the shipped DeepSeek search row, selects the custom provider, and inserts this plugin into the composition.
 - `dsh.plugin.json`: DSH plugin metadata.
 - `package.json`: package and DSH bundle metadata.
 
-Do not commit a DSH profile's `node_modules`, `settings.yaml`, credentials file, API keys, or session storage.
+Do not commit a DSH profile's `node_modules`, `settings.yaml`, `cordis.patch.yml`, credentials file, API keys, or session storage.
 
 ## Install from a Git remote
 
@@ -67,7 +66,7 @@ The target DSH installation needs a Web profile. The commands below assume the p
    $env:DEEPSEEK_API_KEY = "<optional DeepSeek fallback key>"
    ```
 
-   Point `responsesBaseURL` / `responsesModel` at whichever OpenAI-compatible Responses endpoint actually offers `web_search`. Do not put keys in this repository or in committed `settings.yaml`.
+   Point `responsesBaseURL` / `responsesModel` at whichever OpenAI-compatible Responses endpoint actually offers `web_search`, in the profile's `cordis.patch.yml` `web-search` entry. Do not put keys in this repository or in the patch.
 
 5. Start the Web profile:
 
@@ -75,7 +74,7 @@ The target DSH installation needs a Web profile. The commands below assume the p
    dsh web
    ```
 
-   Open `http://127.0.0.1:3080`, refresh the page, and use `Settings -> Web search`.
+   Open `http://127.0.0.1:3080`, refresh the page, and pick the backend in the `web-search` plugin settings form.
 
 ## Verify the deployment
 
@@ -93,8 +92,8 @@ web-search: dsh-web-search
 
 Then run a normal `web_search` request. With the default selection, the request is sent to `{responsesBaseURL}/responses` with `tools: [{ "type": "web_search" }]`.
 
-The provider returns the model's text and `url_citation` annotations as Harness `content` and `sources`. Selecting DeepSeek in the settings page persists the choice under the `web-search` settings namespace and changes the next search operation without a process restart.
+The provider returns the model's text and `url_citation` annotations as Harness `content` and `sources`. Selecting DeepSeek in the settings form writes `provider: deepseek-official` to the profile's `web-search` entry and changes the next search operation without a process restart.
 
 ## Updating the plugin
 
-Host changes require a DSH Web restart. Client changes can be picked up by the client-plugin HMR development path when the profile's Web watcher is running; otherwise restart DSH Web and refresh the browser. Keep the provider id, settings namespace, and `cordis.patch.yml` entries synchronized when changing the package name or moving the repository.
+Host changes require a DSH Web restart, then a browser refresh. Keep the provider id, the `web-search` entry id, and `cordis.patch.yml` entries synchronized when changing the package name or moving the repository.

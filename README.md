@@ -1,6 +1,8 @@
 # dsh-web-search
 
-Host and Web client plugin for selecting and routing DeepSeek Harness `web_search` backends.
+Host plugin for selecting and routing DeepSeek Harness `web_search` backends.
+
+Requires DSH 0.1.7-rc.1 or later (declared as a `@deepseek-ai/dsh` peer). On DSH 0.1.5 use dsh-web-search 0.3.0; see [docs/compatibility-0.2.0.md](docs/compatibility-0.2.0.md).
 
 ---
 
@@ -8,7 +10,7 @@ Host and Web client plugin for selecting and routing DeepSeek Harness `web_searc
 
 ### What it does
 
-The Host half registers one `ctx.web` provider named `dsh-web-search-selected`. A persisted `web-search` setting chooses the live backend. The Web client adds a dedicated **Settings → Web search** section and saves the selection through the Host settings scope.
+The plugin registers one `ctx.web` provider named `dsh-web-search-selected`. The `provider` field of the `web-search` entry chooses the live backend. That field is volatile, so the DSH settings UI lists it in the generic plugin settings form for the `web-search` entry and saves the selection to the profile's `cordis.patch.yml`.
 
 Request path:
 
@@ -72,7 +74,7 @@ The bundled `cordis.patch.yml` then:
 
 ### Configuration
 
-Plugin config (and the settings namespace `web-search`) accepts:
+The `web-search` entry's config accepts:
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -88,9 +90,9 @@ Plugin config (and the settings namespace `web-search`) accepts:
 | `deepseekMaxTokens` | `4096` | DeepSeek `max_tokens` |
 | `deepseekMaxUses` | `5` | DeepSeek `web_search` `max_uses` |
 
-Provide keys through DSH credentials or the launching environment. Do not put real keys in Git, `settings.yaml`, or this README.
+Provide keys through DSH credentials or the launching environment. Do not put real keys in Git, `cordis.patch.yml`, or this README.
 
-Example plugin row:
+Example entry in the profile's `cordis.patch.yml`:
 
 ```yaml
 - id: web-search
@@ -101,7 +103,9 @@ Example plugin row:
     responsesModel: gpt-4o
 ```
 
-Switching backends in **Settings → Web search** saves immediately and applies to later `web_search` calls. A DSH restart is not required for that switch.
+Switching `provider` in the settings form saves immediately and applies to later `web_search` calls. A DSH restart is not required for that switch. The other fields are ordinary config: change them in `cordis.patch.yml`, and DSH re-applies the plugin.
+
+DSH 0.1.7+ does not import a legacy `settings.yaml` `web-search:` section. Carry an old selection over by setting `provider` on the entry above.
 
 ### Verify
 
@@ -128,13 +132,13 @@ The plugin maps returned text and `url_citation` annotations to Harness `content
 
 ### Development
 
-Host or `cordis.patch.yml` changes need a full DSH Web restart, then a browser refresh. Client changes hot-reload only if the profile Web watcher is running.
+Host or bundle `cordis.patch.yml` changes need a full DSH Web restart, then a browser refresh.
 
 Do not commit:
 
 - `node_modules/`
 - `.dsh/`
-- `settings.yaml`
+- `settings.yaml` or a profile `cordis.patch.yml`
 - credential files
 - `.env` files
 - API keys, private keys, or session data
@@ -149,7 +153,9 @@ MIT
 
 ### 功能
 
-Host 侧注册一个名为 `dsh-web-search-selected` 的 `ctx.web` provider。持久化的 `web-search` 设置决定当前搜索后端。Web 客户端提供独立的 **设置 → 联网搜索** 页面，选择会通过 Host settings scope 自动保存。
+需要 DSH 0.1.7-rc.1 及以上（以 `@deepseek-ai/dsh` peer 声明）。DSH 0.1.5 请用 dsh-web-search 0.3.0，见 [docs/compatibility-0.2.0.md](docs/compatibility-0.2.0.md)。
+
+插件注册一个名为 `dsh-web-search-selected` 的 `ctx.web` provider。`web-search` 条目的 `provider` 字段决定当前搜索后端。该字段是 volatile 的，DSH 设置界面会在 `web-search` 条目的通用插件设置表单里列出它，选择保存到 profile 的 `cordis.patch.yml`。
 
 请求路径：
 
@@ -213,7 +219,7 @@ dsh web
 
 ### 配置
 
-插件配置（以及 settings namespace `web-search`）支持：
+`web-search` 条目的配置支持：
 
 | 字段 | 默认值 | 含义 |
 |---|---|---|
@@ -229,9 +235,9 @@ dsh web
 | `deepseekMaxTokens` | `4096` | DeepSeek `max_tokens` |
 | `deepseekMaxUses` | `5` | DeepSeek `web_search` 的 `max_uses` |
 
-密钥只能放在 DSH credentials 或启动环境里，不要写入 Git、`settings.yaml` 或本文。
+密钥只能放在 DSH credentials 或启动环境里，不要写入 Git、`cordis.patch.yml` 或本文。
 
-插件行示例：
+profile `cordis.patch.yml` 条目示例：
 
 ```yaml
 - id: web-search
@@ -242,7 +248,9 @@ dsh web
     responsesModel: gpt-4o
 ```
 
-在 **设置 → 联网搜索** 里切换 backend 会立刻保存，并作用于之后的 `web_search`，不必为了切换而重启 DSH。
+在设置表单里切换 `provider` 会立刻保存，并作用于之后的 `web_search`，不必为了切换而重启 DSH。其余字段是普通配置：改 `cordis.patch.yml`，DSH 会重新应用插件。
+
+DSH 0.1.7+ 不会导入旧 `settings.yaml` 的 `web-search:` 段。要沿用旧选择，就在上面的条目里设置 `provider`。
 
 ### 验证
 
@@ -269,13 +277,13 @@ tools: [{ "type": "web_search" }]
 
 ### 开发
 
-Host 代码或 `cordis.patch.yml` 改动后需要完整重启 DSH Web，再刷新浏览器。只有 profile 的 Web watcher 在跑时，Client 改动才会热更新。
+Host 代码或 bundle `cordis.patch.yml` 改动后需要完整重启 DSH Web，再刷新浏览器。
 
 不要提交：
 
 - `node_modules/`
 - `.dsh/`
-- `settings.yaml`
+- `settings.yaml` 或 profile 的 `cordis.patch.yml`
 - credentials 文件
 - `.env` 文件
 - API key、私钥或 session 数据
