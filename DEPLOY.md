@@ -9,10 +9,11 @@ The plugin registers `dsh-web-search-selected` in `ctx.web` and supports two bac
 - `openai-responses`: OpenAI Responses API with the native `web_search` tool.
 - `deepseek-official`: DeepSeek native search protocol as a fallback.
 
-The plugin ships no browser code. Its `provider` field is volatile, so DSH 0.1.7+ shows it in the generic plugin settings form for the `web-search` entry.
+Version 0.4.1 requires DSH 0.2.0-rc.2 or later and provides a dedicated **Plugins → Web search** card. Its browser entry uses `configForms` / `SettingsFormModel`; select a backend and click **Save**. The `provider` field remains volatile and applies without a restart.
 
 ## Repository contents
 
+- `lib/client.js`: dedicated bilingual search settings card, mounted while the Host serves `web-search`.
 - `lib/index.js`: Host provider, credentials lookup, Responses API request, and the Config schema (only `provider` is volatile).
 - `cordis.patch.yml`: disables the shipped DeepSeek search row, selects the custom provider, and inserts this plugin into the composition.
 - `dsh.plugin.json`: DSH plugin metadata.
@@ -74,7 +75,7 @@ The target DSH installation needs a Web profile. The commands below assume the p
    dsh web
    ```
 
-   Open `http://127.0.0.1:3080`, refresh the page, and pick the backend in the `web-search` plugin settings form.
+   Open `http://127.0.0.1:3080`, refresh the page, and open **Plugins → Web search**, pick the backend and save.
 
 ## Verify the deployment
 

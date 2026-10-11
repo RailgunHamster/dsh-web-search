@@ -2,7 +2,7 @@
 
 Host plugin for selecting and routing DeepSeek Harness `web_search` backends.
 
-Requires DSH 0.1.7-rc.1 or later (declared as a `@deepseek-ai/dsh` peer). On DSH 0.1.5 use dsh-web-search 0.3.0; see [docs/compatibility-0.2.0.md](docs/compatibility-0.2.0.md).
+Requires DSH 0.2.0-rc.2 or later (declared as a `@deepseek-ai/dsh` peer). On DSH 0.1.5 use dsh-web-search 0.3.0; see [docs/compatibility-0.2.0.md](docs/compatibility-0.2.0.md).
 
 ---
 
@@ -10,7 +10,7 @@ Requires DSH 0.1.7-rc.1 or later (declared as a `@deepseek-ai/dsh` peer). On DSH
 
 ### What it does
 
-The plugin registers one `ctx.web` provider named `dsh-web-search-selected`. The `provider` field of the `web-search` entry chooses the live backend. That field is volatile, so the DSH settings UI lists it in the generic plugin settings form for the `web-search` entry and saves the selection to the profile's `cordis.patch.yml`.
+The plugin registers one `ctx.web` provider named `dsh-web-search-selected`. The `provider` field of the `web-search` entry chooses the live backend. Version 0.4.1 restores a dedicated **Plugins → Web search** card using the current `configForms` API. Choose **OpenAI Responses** or **DeepSeek**, then click **Save**. The volatile field is saved to the profile's `cordis.patch.yml` and remains available in the generic entry form.
 
 Request path:
 
@@ -103,7 +103,7 @@ Example entry in the profile's `cordis.patch.yml`:
     responsesModel: gpt-4o
 ```
 
-Switching `provider` in the settings form saves immediately and applies to later `web_search` calls. A DSH restart is not required for that switch. The other fields are ordinary config: change them in `cordis.patch.yml`, and DSH re-applies the plugin.
+Saving `provider` in the settings form applies to later `web_search` calls immediately. A DSH restart is not required for that switch. The other fields are ordinary config: change them in `cordis.patch.yml`, and DSH re-applies the plugin.
 
 On its first boot DSH 0.1.7+ imports a legacy `settings.yaml` `web-search:` section into this entry, provided 0.4.0 is already installed then. If that boot ran with 0.3.x, the selection stays in `settings.yaml.imported`; set `provider` on the entry above.
 
@@ -153,9 +153,9 @@ MIT
 
 ### 功能
 
-需要 DSH 0.1.7-rc.1 及以上（以 `@deepseek-ai/dsh` peer 声明）。DSH 0.1.5 请用 dsh-web-search 0.3.0，见 [docs/compatibility-0.2.0.md](docs/compatibility-0.2.0.md)。
+需要 DSH 0.2.0-rc.2 及以上（以 `@deepseek-ai/dsh` peer 声明）。DSH 0.1.5 请用 dsh-web-search 0.3.0，见 [docs/compatibility-0.2.0.md](docs/compatibility-0.2.0.md)。
 
-插件注册一个名为 `dsh-web-search-selected` 的 `ctx.web` provider。`web-search` 条目的 `provider` 字段决定当前搜索后端。该字段是 volatile 的，DSH 设置界面会在 `web-search` 条目的通用插件设置表单里列出它，选择保存到 profile 的 `cordis.patch.yml`。
+插件注册一个名为 `dsh-web-search-selected` 的 `ctx.web` provider。`web-search` 条目的 `provider` 字段决定当前搜索后端。0.4.1 使用当前 `configForms` 接口恢复独立的 **插件 → 网页搜索** 卡片。选择 **OpenAI Responses** 或 **DeepSeek**，点击 **保存**，选择就会写入 profile 的 `cordis.patch.yml`。该 volatile 字段也仍可在通用配置表单里编辑。
 
 请求路径：
 
@@ -248,7 +248,7 @@ profile `cordis.patch.yml` 条目示例：
     responsesModel: gpt-4o
 ```
 
-在设置表单里切换 `provider` 会立刻保存，并作用于之后的 `web_search`，不必为了切换而重启 DSH。其余字段是普通配置：改 `cordis.patch.yml`，DSH 会重新应用插件。
+在设置表单里切换 `provider` 并点击保存后，会立即作用于之后的 `web_search`，不必为了切换而重启 DSH。其余字段是普通配置：改 `cordis.patch.yml`，DSH 会重新应用插件。
 
 DSH 0.1.7+ 首次启动时会把旧 `settings.yaml` 的 `web-search:` 段导入这个条目，前提是那时已装好 0.4.0。如果首次启动时装的还是 0.3.x，选择只留在 `settings.yaml.imported` 里，需要在上面的条目里手动设置 `provider`。
 
