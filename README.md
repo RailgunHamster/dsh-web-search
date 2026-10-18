@@ -70,7 +70,8 @@ The bundled `cordis.patch.yml` then:
 
 1. Disables the shipped `web-search-deepseek` provider.
 2. Points `@deepseek-ai/dsh-web` `searchProvider` at `dsh-web-search-selected`.
-3. Inserts `dsh-web-search` into the current composition.
+3. Restates `fetchProvider: http`. Since DSH 0.2.1-rc.2 the shipped `web-deepseek-api` package registers a second usable fetch provider; overriding the `web` entry without an explicit fetch pin leaves `web_fetch` ambiguous (`WEB_PROVIDER_AMBIGUOUS`).
+4. Inserts `dsh-web-search` into the current composition.
 
 ### Configuration
 
@@ -110,13 +111,14 @@ On its first boot DSH 0.1.7+ imports a legacy `settings.yaml` `web-search:` sect
 ### Verify
 
 ```powershell
-dsh --profile web --dump-config | Select-String -Pattern 'searchProvider|web-search-deepseek|web-search'
+dsh --profile web --dump-config | Select-String -Pattern 'searchProvider|fetchProvider|web-search-deepseek|web-search'
 ```
 
 Expected:
 
 ```text
 searchProvider: dsh-web-search-selected
+fetchProvider: http
 web-search-deepseek: disabled: true
 web-search: dsh-web-search
 ```
@@ -215,7 +217,8 @@ dsh web
 
 1. 禁用 shipped 的 `web-search-deepseek` provider。
 2. 将 `@deepseek-ai/dsh-web` 的 `searchProvider` 指向 `dsh-web-search-selected`。
-3. 把 `dsh-web-search` 插入当前 composition。
+3. 重申 `fetchProvider: http`。DSH 0.2.1-rc.2 起 shipped 的 `web-deepseek-api` 包会注册第二个可用的 fetch provider，覆盖 `web` 条目而不显式钉住 fetch 会让 `web_fetch` 报二义性（`WEB_PROVIDER_AMBIGUOUS`）。
+4. 把 `dsh-web-search` 插入当前 composition。
 
 ### 配置
 
@@ -255,13 +258,14 @@ DSH 0.1.7+ 首次启动时会把旧 `settings.yaml` 的 `web-search:` 段导入�
 ### 验证
 
 ```powershell
-dsh --profile web --dump-config | Select-String -Pattern 'searchProvider|web-search-deepseek|web-search'
+dsh --profile web --dump-config | Select-String -Pattern 'searchProvider|fetchProvider|web-search-deepseek|web-search'
 ```
 
 预期看到：
 
 ```text
 searchProvider: dsh-web-search-selected
+fetchProvider: http
 web-search-deepseek: disabled: true
 web-search: dsh-web-search
 ```

@@ -80,13 +80,14 @@ The target DSH installation needs a Web profile. The commands below assume the p
 ## Verify the deployment
 
 ```powershell
-dsh --profile web --dump-config | Select-String -Pattern 'searchProvider|web-search-deepseek|web-search'
+dsh --profile web --dump-config | Select-String -Pattern 'searchProvider|fetchProvider|web-search-deepseek|web-search'
 ```
 
 The output should show:
 
 ```text
 searchProvider: dsh-web-search-selected
+fetchProvider: http
 web-search-deepseek: disabled: true
 web-search: dsh-web-search
 ```

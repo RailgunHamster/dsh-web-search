@@ -4,6 +4,7 @@
 - id: web
   config:
     searchProvider: dsh-web-search-selected
+    fetchProvider: http
 
 - insert:
     - id: web-search
