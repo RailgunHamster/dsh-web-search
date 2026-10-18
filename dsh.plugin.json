@@ -1,7 +1,7 @@
 {
   "name": "dsh-web-search",
   "description": "Selectable DeepSeek Harness web-search provider router with OpenAI Responses and DeepSeek native search",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "entry": {
     "name": "dsh-web-search",
     "inject": ["web"]

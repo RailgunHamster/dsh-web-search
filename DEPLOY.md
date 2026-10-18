@@ -9,7 +9,7 @@ The plugin registers `dsh-web-search-selected` in `ctx.web` and supports two bac
 - `openai-responses`: OpenAI Responses API with the native `web_search` tool.
 - `deepseek-official`: DeepSeek native search protocol as a fallback.
 
-Version 0.4.1 requires DSH 0.2.0-rc.2 or later and provides a dedicated **Plugins → Web search** card. Its browser entry uses `configForms` / `SettingsFormModel`; select a backend and click **Save**. The `provider` field remains volatile and applies without a restart.
+Version 0.4.2 requires DSH 0.2.0-rc.2 or later and provides a dedicated **Plugins → Web search** card. Its browser entry uses `configForms` / `SettingsFormModel`; select a backend and click **Save**. The `provider` field remains volatile and applies without a restart.
 
 ## Repository contents
 

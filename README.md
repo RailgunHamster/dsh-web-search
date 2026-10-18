@@ -10,7 +10,7 @@ Requires DSH 0.2.0-rc.2 or later (declared as a `@deepseek-ai/dsh` peer). On DSH
 
 ### What it does
 
-The plugin registers one `ctx.web` provider named `dsh-web-search-selected`. The `provider` field of the `web-search` entry chooses the live backend. Version 0.4.1 restores a dedicated **Plugins → Web search** card using the current `configForms` API. Choose **OpenAI Responses** or **DeepSeek**, then click **Save**. The volatile field is saved to the profile's `cordis.patch.yml` and remains available in the generic entry form.
+The plugin registers one `ctx.web` provider named `dsh-web-search-selected`. The `provider` field of the `web-search` entry chooses the live backend. Since 0.4.1 the plugin restores a dedicated **Plugins → Web search** card using the current `configForms` API. Choose **OpenAI Responses** or **DeepSeek**, then click **Save**. The volatile field is saved to the profile's `cordis.patch.yml` and remains available in the generic entry form.
 
 Request path:
 
@@ -157,7 +157,7 @@ MIT
 
 需要 DSH 0.2.0-rc.2 及以上（以 `@deepseek-ai/dsh` peer 声明）。DSH 0.1.5 请用 dsh-web-search 0.3.0，见 [docs/compatibility-0.2.0.md](docs/compatibility-0.2.0.md)。
 
-插件注册一个名为 `dsh-web-search-selected` 的 `ctx.web` provider。`web-search` 条目的 `provider` 字段决定当前搜索后端。0.4.1 使用当前 `configForms` 接口恢复独立的 **插件 → 网页搜索** 卡片。选择 **OpenAI Responses** 或 **DeepSeek**，点击 **保存**，选择就会写入 profile 的 `cordis.patch.yml`。该 volatile 字段也仍可在通用配置表单里编辑。
+插件注册一个名为 `dsh-web-search-selected` 的 `ctx.web` provider。`web-search` 条目的 `provider` 字段决定当前搜索后端。0.4.1 起插件使用当前 `configForms` 接口恢复独立的 **插件 → 网页搜索** 卡片。选择 **OpenAI Responses** 或 **DeepSeek**，点击 **保存**，选择就会写入 profile 的 `cordis.patch.yml`。该 volatile 字段也仍可在通用配置表单里编辑。
 
 请求路径：
 
